@@ -78,14 +78,29 @@ flowchart LR
 
 ---
 
-## 编译与安装
+## 下载与安装
 
-项目零外部 Swift 依赖，直接通过 Swift Package Manager 编译并打包为独立 `.app`：
+### 方式一：直接下载 DMG（推荐 · Apple Silicon）
+
+前往 [GitHub Releases](https://github.com/Lipsum-Takumi/colab-pilot/releases/latest) 下载 `ColabPilot-1.0.0-arm64.dmg`（约 1.1 MB），打开后将 `ColabPilot.app` 拖入 `Applications` 即可。
+
+> **首次打开提示**：由于目前使用本地 ad-hoc 签名、未经 Apple Developer 公证，macOS Gatekeeper 可能会拦截首次启动。拖入 `/Applications` 后，在终端执行一次以下命令即可正常打开：
+>
+> ```bash
+> xattr -cr /Applications/ColabPilot.app
+> open /Applications/ColabPilot.app
+> ```
+
+### 方式二：从源码编译（Apple Silicon / Intel）
+
+项目零外部 Swift 依赖，直接通过 Swift Package Manager 编译并打包为独立 `.app`（及 `.dmg`）：
 
 ```bash
 git clone https://github.com/Lipsum-Takumi/colab-pilot.git
 cd colab-pilot
 ./scripts/package_app.sh
+# 如需生成 DMG 安装包：
+./scripts/package_dmg.sh
 open /Applications/ColabPilot.app
 ```
 
